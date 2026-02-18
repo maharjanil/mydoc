@@ -3,172 +3,373 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Documents - Search</title>
+    <title>My Documents - Professional Portal</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-color: #2c3e50;
-            --input-bg: #ffffff;
-            --text-color: #333333;
-            --btn-color: #4a69bd;
-            --btn-hover: #3c55a0;
-            --logo-red: #e74c3c;
-            --logo-white: #ecf0f1;
-            --success: #27ae60;
-            --danger: #e74c3c;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --accent-purple: #764ba2;
+            --accent-blue: #667eea;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --shadow-glow: 0 0 40px rgba(102, 126, 234, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(118, 75, 162, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(102, 126, 234, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(118, 75, 162, 0.15) 0px, transparent 50%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 40px;
             color: white;
+            overflow-x: hidden;
+        }
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(102, 126, 234, 0.2);
+            animation: move 25s infinite linear;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .bg-animation span:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .bg-animation span:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .bg-animation span:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .bg-animation span:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .bg-animation span:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .bg-animation span:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .bg-animation span:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .bg-animation span:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes move {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 50%; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
         }
 
         .main-container {
             width: 100%;
-            max-width: 500px;
-            padding: 20px;
+            max-width: 600px;
+            padding: 40px 20px;
+            margin: 0 auto;
         }
 
+        /* Logo Section - Premium */
         .logo-section {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-wrapper {
+            display: inline-block;
+            padding: 20px 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
         }
 
         .logo-text {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            color: var(--logo-white);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
         }
 
         .logo-text span {
-            color: var(--logo-red);
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .sub-header {
-            font-size: 1.2rem;
-            color: #bdc3c7;
-            margin-top: 5px;
-            font-weight: 300;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            letter-spacing: 0.5px;
         }
 
+        /* Search Card - Glass Morphism */
         .search-card {
-            background: transparent;
-            padding: 10px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.3);            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .form-control, .form-select {
-            background-color: var(--input-bg);
-            border: none;
-            border-radius: 4px;
-            padding: 15px 20px;
+            background: rgba(248, 249, 250, 0.8);
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            border-radius: 16px;
+            padding: 16px 24px;
             font-size: 1rem;
-            color: var(--text-color);
-            margin-bottom: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            height: 55px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 60px;
+            font-weight: 500;
         }
 
         .form-control:focus, .form-select:focus {
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
-            background-color: #fff;
+            background: white;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            outline: none;
         }
 
+        .form-control::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23667eea' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px 12px;
+            padding-right: 50px;
+        }
+
+        /* Premium Buttons */
         .btn-search {
-            background-color: var(--btn-color);
+            background: var(--primary-gradient);
             color: white;
             border: none;
-            border-radius: 4px;
-            padding: 15px;
+            border-radius: 16px;            padding: 18px;
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
             width: 100%;
-            margin-top: 10px;
-            transition: background 0.3s;
+            margin-top: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-search::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-search:hover::before {
+            left: 100%;
         }
 
         .btn-search:hover {
-            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
             color: white;
+        }
+
+        .btn-search:active {
+            transform: translateY(0);
         }
 
         .btn-login {
-            background-color: var(--success);
+            background: var(--success-gradient);
             color: white;
             border: none;
-            border-radius: 4px;
-            padding: 15px;
+            border-radius: 16px;
+            padding: 18px;
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
             width: 100%;
-            margin-top: 10px;
-            transition: background 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            margin-top: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(79, 172, 254, 0.4);
         }
 
         .btn-login:hover {
-            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(79, 172, 254, 0.5);
             color: white;
         }
 
         .btn-logout {
-            background-color: var(--danger);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
             color: white;
             border: none;
-            border-radius: 4px;
-            padding: 15px;
+            border-radius: 16px;
+            padding: 18px;
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
             width: 100%;
-            margin-top: 10px;
-            transition: background 0.3s;
+            margin-top: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
         }
 
         .btn-logout:hover {
-            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.5);
             color: white;
         }
 
-        #resultsArea {
-            margin-top: 30px;
-            width: 100%;
-            max-width: 800px;
+        /* User Info */
+        .user-info {
+            text-align: center;
+            margin: 20px 0;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
             display: none;
         }
 
+        .user-email {
+            font-size: 0.95rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+        }
+
+        .user-status {            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: 3px;
+            color: var(--accent-blue);
+        }
+
+        .loading-text {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Reset Link */
+        .reset-link {
+            text-align: center;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .reset-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Results Area */
+        #resultsArea {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 900px;
+            display: none;
+            padding: 0 20px;        }
+
         .result-card {
-            background: white;
-            color: #333;
-            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            color: var(--text-primary);
+            border-radius: 24px;
             overflow: hidden;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            animation: slideUp 0.4s ease-out;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .result-header {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            border-bottom: 1px solid #eee;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 20px 28px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -176,43 +377,60 @@
 
         .result-title {
             font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--bg-color);
+            font-size: 1.3rem;
+            color: var(--text-primary);
             margin: 0;
         }
 
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+        }
         .result-body {
-            padding: 20px;
+            padding: 28px;
             text-align: center;
         }
 
         .result-img {
             max-width: 100%;
-            max-height: 400px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
+            max-height: 450px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s;
+        }
+
+        .result-img:hover {
+            transform: scale(1.02);
         }
 
         .result-details {
-            margin-top: 15px;
+            margin-top: 20px;
             text-align: left;
-            background: #f1f2f6;
-            padding: 15px;
-            border-radius: 4px;
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.8) 0%, rgba(243, 244, 246, 0.8) 100%);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         .detail-text {
-            font-size: 0.95rem;
-            color: #333;
-            line-height: 1.5;
-            font-family: monospace;
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 500;
         }
 
         .detail-item {
             display: flex;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed #ddd;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+            align-items: flex-start;
         }
 
         .detail-item:last-child {
@@ -221,48 +439,91 @@
             padding-bottom: 0;
         }
 
-        .detail-label {
-            font-weight: 600;
-            color: var(--bg-color);
-            min-width: 100px;
+        .detail-label {            font-weight: 700;
+            color: var(--accent-purple);
+            min-width: 110px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
         }
 
         .detail-value {
-            color: #333;
+            color: var(--text-primary);
             flex: 1;
+            font-weight: 500;
+            font-size: 0.95rem;
         }
 
         .btn-download {
-            background-color: var(--success);
+            background: var(--success-gradient);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
+            padding: 14px 32px;
+            border-radius: 14px;
             text-decoration: none;
             display: inline-block;
-            margin-top: 15px;
-            font-weight: 600;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.35);
         }
 
-        .loading-spinner {
-            display: none;
-            text-align: center;
-            margin-top: 20px;
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(79, 172, 254, 0.45);
             color: white;
         }
 
-        .reset-link {
-            text-align: center;
-            margin-top: 20px;
-            color: #bdc3c7;
-            text-decoration: none;
-            font-size: 0.9rem;
-            cursor: pointer;
+        /* Address Icon */
+        .address-icon {
+            font-size: 4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
         }
 
-        .reset-link:hover { color: white; text-decoration: underline; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }            50% { transform: scale(1.1); opacity: 0.8; }
+        }
 
-        /* Auth & Admin Styles */
+        /* Admin Toggle */
+        .admin-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            font-weight: 600;
+            z-index: 100;
+        }
+
+        .admin-toggle:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .admin-toggle:disabled {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Modal Panels */
         #authPanel, #adminPanel {
             display: none;
             position: fixed;
@@ -270,97 +531,144 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(15, 15, 35, 0.85);
+            backdrop-filter: blur(10px);
             z-index: 9999;
             overflow-y: auto;
-            padding: 20px;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .auth-content, .admin-content {
             background: white;
-            max-width: 500px;
-            margin: 50px auto;
-            border-radius: 10px;
-            padding: 30px;
-            color: #333;
+            max-width: 550px;
+            margin: 60px auto;
+            border-radius: 28px;
+            padding: 40px;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg);
+            animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .admin-content {
-            max-width: 700px;
+            max-width: 800px;
         }
 
         .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.1);
         }
 
         .panel-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--bg-color);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin: 0;
         }
 
+        .btn-close {
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            width: 40px;
+            height: 40px;            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-close:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
         .admin-btn, .auth-btn {
-            background: var(--btn-color);
+            background: var(--primary-gradient);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
+            padding: 14px 28px;
+            border-radius: 14px;
             cursor: pointer;
             font-size: 1rem;
-            transition: background 0.3s;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
         }
 
         .admin-btn:hover, .auth-btn:hover {
-            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
         }
 
         .admin-btn:disabled, .auth-btn:disabled {
-            background: #95a5a6;
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         .auth-form input, .admin-form input, .admin-form select, .admin-form textarea {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            border: 2px solid rgba(102, 126, 234, 0.15);
+            border-radius: 14px;
             font-size: 1rem;
             box-sizing: border-box;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: rgba(248, 249, 250, 0.8);
         }
-
-        .auth-form input:focus, .admin-form input:focus {
-            border-color: var(--btn-color);
+        .auth-form input:focus, .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
+            border-color: var(--accent-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.2);
         }
 
         .admin-form textarea {
             height: 100px;
             resize: vertical;
+            font-family: inherit;
         }
 
         .document-list {
-            margin-top: 20px;
-            max-height: 400px;
+            margin-top: 25px;
+            max-height: 450px;
             overflow-y: auto;
-            border: 1px solid #eee;
-            border-radius: 4px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            border-radius: 16px;
+            background: rgba(248, 249, 250, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .document-list.hidden {
+            display: none;
         }
 
         .document-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 15px;
-            border-bottom: 1px solid #eee;
-            transition: background 0.2s;
+            padding: 18px 22px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.2s;
         }
 
         .document-item:last-child {
@@ -368,7 +676,7 @@
         }
 
         .document-item:hover {
-            background: #f8f9fa;
+            background: rgba(102, 126, 234, 0.05);
         }
 
         .document-info {
@@ -376,269 +684,309 @@
         }
 
         .document-name {
-            font-weight: 600;
-            color: var(--bg-color);
-            margin-bottom: 3px;
+            font-weight: 700;            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-size: 1.05rem;
         }
 
         .document-category {
             font-size: 0.85rem;
-            color: #7f8c8d;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
         .document-actions {
             display: flex;
-            gap: 5px;
+            gap: 8px;
         }
 
         .btn-edit {
-            background: #f39c12;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
             color: white;
             border: none;
-            padding: 6px 12px;
-            border-radius: 3px;
+            padding: 10px 16px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
         }
 
         .btn-edit:hover {
-            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
         }
 
         .btn-delete {
-            background: var(--danger);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
             color: white;
             border: none;
-            padding: 6px 12px;
-            border-radius: 3px;
+            padding: 10px 16px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
         }
 
         .btn-delete:hover {
-            background: #c0392b;
-        }
-
-        .admin-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.3s;
-        }
-
-        .admin-toggle:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .user-info {
-            text-align: center;
-            margin: 15px 0;
-            padding: 10px;
-            background: #f8f9fa;
-            border-radius: 5px;
-            display: none;
-        }
-
-        .user-email {
-            font-size: 0.9rem;
-            color: var(--success);
-            font-weight: 600;
-        }
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);        }
 
         .google-drive-help {
-            background: #e8f4f8;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            font-size: 0.85rem;
-            color: #2c3e50;
-            border-left: 4px solid var(--btn-color);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .google-drive-help strong {
+            color: var(--accent-purple);
+            font-weight: 700;
         }
 
         .google-drive-help code {
-            background: #fff;
-            padding: 2px 6px;
-            border-radius: 3px;
-            color: var(--danger);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--accent-purple);
             font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 4px 0;
         }
 
         .alert-message {
-            padding: 12px 15px;
-            border-radius: 4px;
-            margin-bottom: 15px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
             display: none;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.15) 0%, rgba(56, 161, 105, 0.15) 100%);
+            color: #2d7a4f;
+            border: 1px solid rgba(72, 187, 120, 0.3);
         }
 
         .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.15) 100%);
+            color: #b91c1c;
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: #7f8c8d;
+        .empty-state {            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
         }
 
         .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            opacity: 0.5;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            font-weight: 500;
         }
 
         .action-buttons {
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         .hidden {
             display: none;
         }
 
-        .address-icon {
-            font-size: 3rem;
-            color: var(--btn-color);
-            margin-bottom: 15px;
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
 
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-gradient);
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .admin-content, .auth-content {
-                margin: 20px auto;
-                padding: 20px;
+            .main-container {                padding: 20px 15px;
             }
+
+            .search-card {
+                padding: 25px;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+
+            .auth-content, .admin-content {
+                margin: 30px auto;
+                padding: 30px 20px;
+            }
+
+            .admin-toggle {
+                bottom: 20px;
+                right: 20px;
+                padding: 14px 20px;
+                font-size: 0.9rem;
+            }
+
+            .result-header {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .detail-label {
+                min-width: auto;
+            }
+        }
+
+        /* Input Icons - FIXED */
+        .input-icon-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);            color: var(--text-secondary);
+            font-size: 1.1rem;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Fix for input fields with icons */
+        .input-icon-wrapper input {
+            padding-left: 50px;
+        }
+
+        /* Fix for select fields with icons - NO icon on select, use native arrow */
+        .input-icon-wrapper select {
+            padding-left: 20px;
+            padding-right: 50px;
+        }
+
+        /* Remove icon from select wrapper */
+        .input-icon-wrapper .input-icon {
+            display: none;
+        }
+
+        /* Toggle Button for Document List */
+        .toggle-documents-btn {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            color: var(--accent-purple);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 10px;
+        }
+
+        .toggle-documents-btn:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .toggle-documents-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-documents-btn.collapsed i {            transform: rotate(-90deg);
+        }
+
+        .documents-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .documents-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .documents-count {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
 
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
     <div class="main-container">
         <!-- Logo Section -->
         <div class="logo-section">
-            <div class="logo-text">MY <span>DOCUMENTS</span></div>
-            <div class="sub-header">Check Document Details</div>
-        </div>
+            <div class="logo-wrapper">
+                <div class="logo-text">MY <span>DOCUMENTS</span></div>
+                <div class="sub-header">Professional Document Management Portal</div>
+            </div>        </div>
 
-        <!-- Search Form -->
+        <!-- Search Card -->
         <div class="search-card">
-            <select class="form-select" id="categorySelect">
-                <option value="" selected disabled>Select Document Type...</option>
-                <option value="all">All Documents</option>
-                <option value="Citizenship">Citizenship</option>
-                <option value="Bank">Bank / Finance</option>
-                <option value="License">License / ID</option>
-                <option value="Share">Share / Mero Share</option>
-                <option value="Address">Address and Phone Number</option>
-                <option value="Other">Other</option>
-            </select>
-
-            <input 
-                type="text" 
-                id="searchInput" 
-                class="form-control" 
-                placeholder="Enter Name or Number..." 
-            />
-
-            <button id="searchBtn" class="btn btn-search">
-                <i class="fas fa-search me-2"></i>Search
-            </button>
-
-            <!-- Login/Logout Buttons -->
-            <div class="action-buttons">
-                <button id="loginBtn" class="btn btn-login">
-                    <i class="fas fa-sign-in-alt me-2"></i>Login to Manage Documents
-                </button>
-                <button id="logoutBtn" class="btn btn-logout" style="display: none;">
-                    <i class="fas fa-sign-out-alt me-2"></i>Logout
-                </button>
-                <div id="userInfo" class="user-info">
-                    <div class="user-email" id="userEmail"></div>
-                </div>
-            </div>
-            
-            <div class="loading-spinner" id="loadingSpinner">
-                <div class="spinner-border text-light" role="status"></div>
-                <p class="mt-2">Searching database...</p>
-            </div>
-        </div>
-
-        <div class="reset-link" id="resetBtn" style="display:none;">
-            <i class="fas fa-undo"></i> Reset Search
-        </div>
-    </div>
-
-    <!-- Results Display Area -->
-    <div id="resultsArea" class="container">
-        <div id="resultsContent"></div>
-    </div>
-
-    <!-- Admin Toggle Button -->
-    <button class="admin-toggle" id="adminToggle">
-        <i class="fas fa-cog"></i> Admin
-    </button>
-
-    <!-- Auth Panel Modal -->
-    <div id="authPanel">
-        <div class="auth-content">
-            <div class="panel-header">
-                <h4 class="panel-title"><i class="fas fa-user-lock me-2"></i>Login</h4>
-                <button class="btn-close" id="closeAuth"></button>
-            </div>
-
-            <div id="authMessage" class="alert-message"></div>
-
-            <!-- Login Form -->
-            <div id="loginForm" class="auth-form">
-                <input type="email" id="loginEmail" placeholder="Email Address" />
-                <input type="password" id="loginPassword" placeholder="Password" />
-                <button class="auth-btn" id="loginSubmit" style="width: 100%;">
-                    <i class="fas fa-sign-in-alt me-2"></i>Login
-                </button>
-            </div>
-
-            <p class="text-center mt-3 text-muted" style="font-size: 0.85rem;">
-                <i class="fas fa-info-circle me-1"></i>
-                Login to add, edit, or delete documents
-            </p>
-        </div>
-    </div>
-
-    <!-- Admin Panel Modal -->
-    <div id="adminPanel">
-        <div class="admin-content">
-            <div class="panel-header">
-                <h4 class="panel-title"><i class="fas fa-database me-2"></i>Document Manager</h4>
-                <button class="btn-close" id="closeAdmin"></button>
-            </div>
-
-            <div class="google-drive-help" id="driveHelp">
-                <strong>📁 Google Drive Link Format:</strong><br>
-                Shareable Link: <code>https://drive.google.com/file/d/FILE_ID/view?usp=sharing</code><br>
-                Extract FILE_ID and use: <code>https://lh3.googleusercontent.com/d/FILE_ID</code>
-            </div>
-
-            <div id="adminMessage" class="alert-message"></div>
-
-            <div class="admin-form">
-                <input type="text" id="docName" placeholder="Document Name *" />
-                <input type="text" id="docDescription" placeholder="Description (Number, Date, etc.) *" />
-                <select id="docCategory" onchange="toggleAddressFields()">
+            <!-- Category Select - No icon wrapper to avoid overlap -->
+            <div class="input-icon-wrapper">
+                <select class="form-select" id="categorySelect">
+                    <option value="" selected disabled>Select Document Type...</option>
+                    <option value="all">All Documents</option>
                     <option value="Citizenship">Citizenship</option>
                     <option value="Bank">Bank / Finance</option>
                     <option value="License">License / ID</option>
@@ -646,17 +994,146 @@
                     <option value="Address">Address and Phone Number</option>
                     <option value="Other">Other</option>
                 </select>
-                
-                <!-- Address/Phone Fields (shown only for Address category) -->
-                <div id="addressFields" class="hidden">
-                    <input type="text" id="docPhone" placeholder="Phone Number" />
-                    <textarea id="docAddress" placeholder="Full Address" style="height: 80px;"></textarea>
-                    <input type="email" id="docEmail" placeholder="Email Address (Optional)" />
+            </div>
+
+            <!-- Search Input - With icon -->
+            <div class="input-icon-wrapper">
+                <i class="fas fa-search input-icon"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="form-control" 
+                    placeholder="Search by name, number, or keywords..." 
+                />
+            </div>
+
+            <button id="searchBtn" class="btn btn-search">
+                <i class="fas fa-search me-2"></i>Search Documents
+            </button>
+
+            <!-- Login/Logout Buttons -->
+            <div class="action-buttons">
+                <button id="loginBtn" class="btn btn-login">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login to Manage
+                </button>
+                <button id="logoutBtn" class="btn btn-logout" style="display: none;">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+                <div id="userInfo" class="user-info">
+                    <div class="user-email" id="userEmail"></div>
+                    <div class="user-status"><i class="fas fa-check-circle me-1"></i>Authenticated</div>
+                </div>
+            </div>
+            
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border" role="status"></div>
+                <p class="loading-text">Searching database...</p>            </div>
+        </div>
+
+        <div class="reset-link" id="resetBtn" style="display:none;">
+            <i class="fas fa-undo me-1"></i> Reset Search
+        </div>
+    </div>
+
+    <!-- Results Display Area -->
+    <div id="resultsArea">
+        <div id="resultsContent"></div>
+    </div>
+
+    <!-- Admin Toggle Button -->
+    <button class="admin-toggle" id="adminToggle">
+        <i class="fas fa-cog"></i> <span>Admin Panel</span>
+    </button>
+
+    <!-- Auth Panel Modal -->
+    <div id="authPanel">
+        <div class="auth-content">
+            <div class="panel-header">
+                <h4 class="panel-title"><i class="fas fa-user-lock me-2"></i>Secure Login</h4>
+                <button class="btn-close" id="closeAuth"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="authMessage" class="alert-message"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <div class="input-icon-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="loginEmail" placeholder="Email Address" />
+                </div>
+                <div class="input-icon-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" />
+                </div>
+                <button class="auth-btn" id="loginSubmit" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt me-2"></i>Secure Login
+                </button>
+            </div>
+
+            <p class="text-center mt-4" style="font-size: 0.9rem; color: var(--text-secondary);">
+                <i class="fas fa-shield-alt me-1"></i>
+                Login required to manage documents securely
+            </p>
+        </div>
+    </div>
+    <!-- Admin Panel Modal -->
+    <div id="adminPanel">
+        <div class="admin-content">
+            <div class="panel-header">
+                <h4 class="panel-title"><i class="fas fa-database me-2"></i>Document Manager</h4>
+                <button class="btn-close" id="closeAdmin"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="google-drive-help" id="driveHelp">
+                <strong><i class="fas fa-info-circle me-2"></i>Google Drive Link Format:</strong><br>
+                Shareable Link: <code>https://drive.google.com/file/d/FILE_ID/view?usp=sharing</code><br>
+                Extract FILE_ID and use: <code>https://lh3.googleusercontent.com/d/FILE_ID</code>
+            </div>
+
+            <div id="adminMessage" class="alert-message"></div>
+
+            <div class="admin-form">
+                <div class="input-icon-wrapper">
+                    <i class="fas fa-file-alt input-icon"></i>
+                    <input type="text" id="docName" placeholder="Document Name *" />
+                </div>
+                <div class="input-icon-wrapper">
+                    <i class="fas fa-align-left input-icon"></i>
+                    <input type="text" id="docDescription" placeholder="Description (Number, Date, etc.) *" />
+                </div>
+                <div class="input-icon-wrapper">
+                    <i class="fas fa-folder input-icon"></i>
+                    <select id="docCategory" onchange="toggleAddressFields()">
+                        <option value="Citizenship">Citizenship</option>
+                        <option value="Bank">Bank / Finance</option>
+                        <option value="License">License / ID</option>
+                        <option value="Share">Share / Mero Share</option>
+                        <option value="Address">Address and Phone Number</option>
+                        <option value="Other">Other</option>
+                    </select>
                 </div>
                 
-                <!-- Google Drive Field (hidden for Address category) -->
+                <!-- Address/Phone Fields -->
+                <div id="addressFields" class="hidden">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="text" id="docPhone" placeholder="Phone Number" />
+                    </div>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                        <textarea id="docAddress" placeholder="Full Address" style="height: 80px;"></textarea>
+                    </div>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="docEmail" placeholder="Email Address (Optional)" />                    </div>
+                </div>
+                
+                <!-- Google Drive Field -->
                 <div id="driveFields">
-                    <input type="text" id="docImageId" placeholder="Google Drive File ID *" />
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-cloud-upload-alt input-icon"></i>
+                        <input type="text" id="docImageId" placeholder="Google Drive File ID *" />
+                    </div>
                 </div>
                 
                 <input type="hidden" id="docId" />
@@ -665,7 +1142,20 @@
                 </button>
             </div>
 
-            <h5 class="mt-4 mb-3">Existing Documents (<span id="docCount">0</span>)</h5>
+            <!-- Documents Header with Toggle -->
+            <div class="documents-header mt-5 mb-3">
+                <div class="documents-title">
+                    <h5 style="font-weight: 700; color: var(--text-primary); margin: 0;">
+                        <i class="fas fa-list me-2"></i>Existing Documents
+                    </h5>
+                    <span class="documents-count" id="docCount">0</span>
+                </div>
+                <button class="toggle-documents-btn" id="toggleDocumentsBtn">
+                    <i class="fas fa-chevron-up"></i>
+                    <span id="toggleText">Hide</span>
+                </button>
+            </div>
+            
             <div class="document-list" id="documentList">
                 <div class="empty-state">
                     <i class="fas fa-folder-open"></i>
@@ -684,11 +1174,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // ============================================
-        // 🔥 FIREBASE CONFIGURATION
+        // ============================================        // 🔥 FIREBASE CONFIGURATION
         // ============================================
         const firebaseConfig = {
-           apiKey: "AIzaSyBhEY6pWS8vU_bZ3sJB_obmOju2ZJzFv4c",
+            apiKey: "AIzaSyBhEY6pWS8vU_bZ3sJB_obmOju2ZJzFv4c",
   authDomain: "my-documents-b7d3e.firebaseapp.com",
   projectId: "my-documents-b7d3e",
   storageBucket: "my-documents-b7d3e.firebasestorage.app",
@@ -727,7 +1216,6 @@
         // ============================================
         let currentUser = null;
 
-        // Auth UI Elements
         const authPanel = document.getElementById('authPanel');
         const loginBtn = document.getElementById('loginBtn');
         const logoutBtn = document.getElementById('logoutBtn');
@@ -735,25 +1223,22 @@
         const userEmail = document.getElementById('userEmail');
         const adminToggle = document.getElementById('adminToggle');
 
-        // Listen to auth state changes
-        auth.onAuthStateChanged((user) => {
-            currentUser = user;
+        auth.onAuthStateChanged((user) => {            currentUser = user;
             
             if (user) {
                 loginBtn.style.display = 'none';
                 logoutBtn.style.display = 'block';
                 userInfo.style.display = 'block';
-                userEmail.textContent = `Logged in as: ${user.email}`;
-                console.log('User signed in:', user.email);
+                userEmail.textContent = user.email;
+                adminToggle.disabled = false;
             } else {
                 loginBtn.style.display = 'block';
                 logoutBtn.style.display = 'none';
                 userInfo.style.display = 'none';
-                console.log('User signed out');
+                adminToggle.disabled = true;
             }
         });
 
-        // Auth Panel Toggle
         loginBtn.addEventListener('click', () => {
             authPanel.style.display = 'block';
             hideAuthMessage();
@@ -764,7 +1249,6 @@
             hideAuthMessage();
         });
 
-        // Show Auth Message
         function showAuthMessage(message, type) {
             const msgEl = document.getElementById('authMessage');
             msgEl.textContent = message;
@@ -776,7 +1260,6 @@
             document.getElementById('authMessage').style.display = 'none';
         }
 
-        // Login
         document.getElementById('loginSubmit').addEventListener('click', async () => {
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
@@ -788,9 +1271,8 @@
 
             try {
                 document.getElementById('loginSubmit').disabled = true;
-                document.getElementById('loginSubmit').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Logging in...';
-                
-                await auth.signInWithEmailAndPassword(email, password);
+                document.getElementById('loginSubmit').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Authenticating...';
+                                await auth.signInWithEmailAndPassword(email, password);
                 
                 authPanel.style.display = 'none';
                 document.getElementById('loginEmail').value = '';
@@ -801,21 +1283,18 @@
                 showAuthMessage(error.message, 'error');
             } finally {
                 document.getElementById('loginSubmit').disabled = false;
-                document.getElementById('loginSubmit').innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Login';
+                document.getElementById('loginSubmit').innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Secure Login';
             }
         });
 
-        // Logout
         logoutBtn.addEventListener('click', async () => {
             try {
                 await auth.signOut();
-                console.log('User signed out');
             } catch (error) {
                 console.error('Logout error:', error);
             }
         });
 
-        // Close auth panel when clicking outside
         authPanel.addEventListener('click', (e) => {
             if (e.target === authPanel) {
                 authPanel.style.display = 'none';
@@ -842,15 +1321,10 @@
                 const snapshot = await db.collection('documents').orderBy('createdAt', 'desc').get();
                 
                 allDocuments = [];
-                snapshot.forEach(doc => {
-                    allDocuments.push({
-                        id: doc.id,
-                        ...doc.data()
-                    });
+                snapshot.forEach(doc => {                    allDocuments.push({ id: doc.id, ...doc.data() });
                 });
                 
                 loadingSpinner.style.display = 'none';
-                console.log(`Loaded ${allDocuments.length} documents`);
             } catch (error) {
                 console.error('Error loading documents:', error);
                 loadingSpinner.style.display = 'none';
@@ -859,10 +1333,7 @@
         }
 
         searchBtn.addEventListener('click', handleSearch);
-        
-        searchInput.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') handleSearch();
-        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(); });
 
         resetBtn.addEventListener('click', () => {
             searchInput.value = '';
@@ -877,7 +1348,7 @@
             const category = categorySelect.value;
 
             if (!query && category === "") {
-                alert("Please select a category or enter a name/number.");
+                alert("Please select a category or enter a search term.");
                 return;
             }
 
@@ -892,7 +1363,6 @@
                     let matchesQuery = item.name.toLowerCase().includes(query) || 
                                        item.description.toLowerCase().includes(query);
                     
-                    // Also search in address/phone fields for Address category
                     if (item.category === 'Address') {
                         if (item.phone && item.phone.toLowerCase().includes(query)) matchesQuery = true;
                         if (item.address && item.address.toLowerCase().includes(query)) matchesQuery = true;
@@ -900,8 +1370,7 @@
                     }
                     
                     const matchesCategory = category === "" || category === "all" || item.category === category;
-                    return matchesQuery && matchesCategory;
-                });
+                    return matchesQuery && matchesCategory;                });
 
                 displayResults(filteredData);
             }, 500);
@@ -914,8 +1383,9 @@
 
             if (data.length === 0) {
                 resultsContent.innerHTML = `
-                    <div class="alert alert-warning text-center">
-                        <i class="fas fa-exclamation-triangle me-2"></i> No documents found matching your criteria.
+                    <div class="alert alert-warning text-center" style="background: rgba(255, 193, 7, 0.15); border: 1px solid rgba(255, 193, 7, 0.3); color: #856404; padding: 20px; border-radius: 16px;">
+                        <i class="fas fa-exclamation-triangle me-2" style="font-size: 1.5rem;"></i> 
+                        <strong>No documents found</strong> matching your criteria.
                     </div>`;
                 return;
             }
@@ -925,57 +1395,33 @@
                 card.className = 'result-card';
                 
                 if (item.category === 'Address') {
-                    // Display as text details (no image)
                     card.innerHTML = `
                         <div class="result-header">
                             <h5 class="result-title">${item.name}</h5>
-                            <span class="badge bg-secondary">${item.category}</span>
+                            <span class="badge">${item.category}</span>
                         </div>
                         <div class="result-body">
-                            <i class="fas fa-map-marker-alt address-icon"></i>
+                            <i class="fas fa-map-marked-alt address-icon"></i>
                             <div class="result-details">
-                                ${item.phone ? `
-                                <div class="detail-item">
-                                    <span class="detail-label"><i class="fas fa-phone me-2"></i>Phone:</span>
-                                    <span class="detail-value">${item.phone}</span>
-                                </div>` : ''}
-                                ${item.address ? `
-                                <div class="detail-item">
-                                    <span class="detail-label"><i class="fas fa-home me-2"></i>Address:</span>
-                                    <span class="detail-value">${item.address}</span>
-                                </div>` : ''}
-                                ${item.email ? `
-                                <div class="detail-item">
-                                    <span class="detail-label"><i class="fas fa-envelope me-2"></i>Email:</span>
-                                    <span class="detail-value">${item.email}</span>
-                                </div>` : ''}
-                                ${item.description ? `
-                                <div class="detail-item">
-                                    <span class="detail-label"><i class="fas fa-info-circle me-2"></i>Notes:</span>
-                                    <span class="detail-value">${item.description}</span>
-                                </div>` : ''}
+                                ${item.phone ? `<div class="detail-item"><span class="detail-label"><i class="fas fa-phone"></i>Phone:</span><span class="detail-value">${item.phone}</span></div>` : ''}
+                                ${item.address ? `<div class="detail-item"><span class="detail-label"><i class="fas fa-home"></i>Address:</span><span class="detail-value">${item.address}</span></div>` : ''}
+                                ${item.email ? `<div class="detail-item"><span class="detail-label"><i class="fas fa-envelope"></i>Email:</span><span class="detail-value">${item.email}</span></div>` : ''}
+                                ${item.description ? `<div class="detail-item"><span class="detail-label"><i class="fas fa-info-circle"></i>Notes:</span><span class="detail-value">${item.description}</span></div>` : ''}
                             </div>
-                            ${item.phone ? `<a href="tel:${item.phone}" class="btn-download">
-                                <i class="fas fa-phone me-2"></i>Call Now
-                            </a>` : ''}
+                            ${item.phone ? `<a href="tel:${item.phone}" class="btn-download"><i class="fas fa-phone me-2"></i>Call Now</a>` : ''}
                         </div>
                     `;
                 } else {
-                    // Display with image (other categories)
                     const imageUrl = getGoogleDriveUrl(item.googleDriveFileId);
                     card.innerHTML = `
                         <div class="result-header">
                             <h5 class="result-title">${item.name}</h5>
-                            <span class="badge bg-secondary">${item.category}</span>
+                            <span class="badge">${item.category}</span>
                         </div>
                         <div class="result-body">
-                            <img src="${imageUrl}" class="result-img" alt="${item.name}" 
-                                onerror="this.src='https://via.placeholder.com/400x300?text=Image+Not+Found'">
-                            
-                            <div class="result-details">
-                                <div class="detail-text">${item.description}</div>
+                            <img src="${imageUrl}" class="result-img" alt="${item.name}" onerror="this.src='https://via.placeholder.com/600x400?text=Image+Not+Found'">                            <div class="result-details">
+                                <div class="detail-text"><i class="fas fa-file-alt me-2"></i>${item.description}</div>
                             </div>
-
                             <a href="${imageUrl}" download="${item.name.replace(/\s+/g, '_')}.jpg" class="btn-download">
                                 <i class="fas fa-download me-2"></i>Download Image
                             </a>
@@ -990,7 +1436,7 @@
         }
 
         // ============================================
-        // ⚙️ ADMIN PANEL FUNCTIONALITY
+        // ⚙️ ADMIN PANEL
         // ============================================
         const adminPanel = document.getElementById('adminPanel');
         const closeAdmin = document.getElementById('closeAdmin');
@@ -1000,8 +1446,42 @@
         const driveHelp = document.getElementById('driveHelp');
         const addressFields = document.getElementById('addressFields');
         const driveFields = document.getElementById('driveFields');
+        const toggleDocumentsBtn = document.getElementById('toggleDocumentsBtn');
+        const toggleText = document.getElementById('toggleText');
 
-        // Toggle Address/Drive fields based on category
+        // Toggle Documents List Visibility
+        let documentsListVisible = true;
+
+        toggleDocumentsBtn.addEventListener('click', () => {
+            documentsListVisible = !documentsListVisible;
+            
+            if (documentsListVisible) {
+                documentList.classList.remove('hidden');
+                toggleDocumentsBtn.classList.remove('collapsed');
+                toggleText.textContent = 'Hide';
+            } else {
+                documentList.classList.add('hidden');
+                toggleDocumentsBtn.classList.add('collapsed');
+                toggleText.textContent = 'Show';
+            }
+            
+            // Save preference to localStorage
+            localStorage.setItem('documentsListVisible', documentsListVisible);
+        });
+        // Load saved preference
+        function loadDocumentsListPreference() {
+            const saved = localStorage.getItem('documentsListVisible');
+            if (saved !== null) {
+                documentsListVisible = saved === 'true';
+                
+                if (!documentsListVisible) {
+                    documentList.classList.add('hidden');
+                    toggleDocumentsBtn.classList.add('collapsed');
+                    toggleText.textContent = 'Show';
+                }
+            }
+        }
+
         function toggleAddressFields() {
             const category = document.getElementById('docCategory').value;
             
@@ -1009,16 +1489,13 @@
                 addressFields.classList.remove('hidden');
                 driveFields.classList.add('hidden');
                 driveHelp.classList.add('hidden');
-                document.getElementById('docImageId').required = false;
             } else {
                 addressFields.classList.add('hidden');
                 driveFields.classList.remove('hidden');
                 driveHelp.classList.remove('hidden');
-                document.getElementById('docImageId').required = true;
             }
         }
 
-        // Check auth before opening admin panel
         adminToggle.addEventListener('click', () => {
             if (!currentUser) {
                 authPanel.style.display = 'block';
@@ -1028,6 +1505,7 @@
             loadDocumentList();
             hideAdminMessage();
             toggleAddressFields();
+            loadDocumentsListPreference();
         });
 
         closeAdmin.addEventListener('click', () => {
@@ -1039,8 +1517,7 @@
         function clearAdminForm() {
             document.getElementById('docId').value = '';
             document.getElementById('docName').value = '';
-            document.getElementById('docDescription').value = '';
-            document.getElementById('docCategory').value = 'Citizenship';
+            document.getElementById('docDescription').value = '';            document.getElementById('docCategory').value = 'Citizenship';
             document.getElementById('docImageId').value = '';
             document.getElementById('docPhone').value = '';
             document.getElementById('docAddress').value = '';
@@ -1084,18 +1561,15 @@
                 updatedBy: currentUser.email
             };
 
-            // Handle Address category (no image required)
             if (category === 'Address') {
                 docData.phone = document.getElementById('docPhone').value.trim();
                 docData.address = document.getElementById('docAddress').value.trim();
                 docData.email = document.getElementById('docEmail').value.trim();
                 
-                if (!docData.phone && !docData.address) {
-                    showAdminMessage('Please enter at least phone number or address!', 'error');
+                if (!docData.phone && !docData.address) {                    showAdminMessage('Please enter at least phone number or address!', 'error');
                     return;
                 }
             } else {
-                // Other categories require Google Drive File ID
                 const googleDriveFileId = extractFileIdFromLink(document.getElementById('docImageId').value.trim());
                 
                 if (!googleDriveFileId) {
@@ -1135,32 +1609,19 @@
 
         async function loadDocumentList() {
             if (!currentUser) {
-                documentList.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-lock"></i>
-                        <p>Please login to view documents</p>
-                    </div>`;
+                documentList.innerHTML = `<div class="empty-state"><i class="fas fa-lock"></i><p>Please login to view documents</p></div>`;
                 return;
             }
 
             try {
-                documentList.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        <p>Loading documents...</p>
-                    </div>`;
-
+                documentList.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading documents...</p></div>`;
                 const snapshot = await db.collection('documents').orderBy('createdAt', 'desc').get();
                 
                 documentList.innerHTML = '';
                 docCount.textContent = snapshot.size;
                 
                 if (snapshot.empty) {
-                    documentList.innerHTML = `
-                        <div class="empty-state">
-                            <i class="fas fa-folder-open"></i>
-                            <p>No documents yet. Add your first document!</p>
-                        </div>`;
+                    documentList.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open"></i><p>No documents yet. Add your first document!</p></div>`;
                     return;
                 }
                 
@@ -1181,23 +1642,15 @@
                             <div class="document-category">${data.category} • ${displayInfo}${displayInfo.length >= 50 ? '...' : ''}</div>
                         </div>
                         <div class="document-actions">
-                            <button class="btn-edit" onclick="editDocument('${doc.id}')">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn-delete" onclick="deleteDocument('${doc.id}')">
-                                <i class="fas fa-trash"></i>
-                            </button>
+                            <button class="btn-edit" onclick="editDocument('${doc.id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="deleteDocument('${doc.id}')"><i class="fas fa-trash"></i></button>
                         </div>
                     `;
                     documentList.appendChild(item);
                 });
             } catch (error) {
                 console.error('Error loading document list:', error);
-                documentList.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <p>Error loading documents</p>
-                    </div>`;
+                documentList.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading documents</p></div>`;
             }
         }
 
@@ -1211,8 +1664,7 @@
                 const doc = await db.collection('documents').doc(docId).get();
                 const data = doc.data();
 
-                document.getElementById('docId').value = docId;
-                document.getElementById('docName').value = data.name;
+                document.getElementById('docId').value = docId;                document.getElementById('docName').value = data.name;
                 document.getElementById('docDescription').value = data.description;
                 document.getElementById('docCategory').value = data.category;
                 
@@ -1256,18 +1708,13 @@
             }
         };
 
-        // Close admin panel when clicking outside
         adminPanel.addEventListener('click', (e) => {
             if (e.target === adminPanel) {
                 adminPanel.style.display = 'none';
                 clearAdminForm();
                 hideAdminMessage();
-            }
-        });
+            }        });
 
-        // ============================================
-        // 🚀 INITIALIZE
-        // ============================================
         window.addEventListener('DOMContentLoaded', () => {
             loadDocuments();
         });
